@@ -164,7 +164,8 @@ function loadDrawIntoCheck(){
  $('#checkres').innerHTML='<div class="result">Historische Hauptzahlen vom '+d.date+' übernommen. Klicke jetzt auf „Mit V17 vergleichen“.</div>';
 }
 function findHistoricalDraw(){const date=$('#historyDate').value;const d=history.find(x=>x.date===date);$('#foundDraw').innerHTML=d?'<div class="result"><b>'+d.date+'</b><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">SZ '+d.superzahl+'</span>':'<span class="small">Keine Superzahl in Quelldaten</span>')+'</div></div>':'<p class="muted">Für dieses Datum ist in der Datenbank keine Ziehung enthalten.</p>';}
-\nfunction renderTips(){$('#alltips').innerHTML=T.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+String(t.tip).padStart(2,'0')+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div><span class="pill">V17</span></div>').join('');}
+
+function renderTips(){$('#alltips').innerHTML=T.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+String(t.tip).padStart(2,'0')+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div><span class="pill">V17</span></div>').join('');}
 function renderGrid(){$('#grid').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<button class="numbtn '+(chosen.includes(n)?'sel':'')+'" data-n="'+n+'">'+n+'</button>').join('');document.querySelectorAll('.numbtn').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(chosen.includes(n))chosen=chosen.filter(x=>x!==n);else if(chosen.length<6)chosen.push(n);chosen.sort((a,b)=>a-b);renderGrid();});}
 function saveLast(v){localStorage.setItem('sf49_last',JSON.stringify(v));showLast();}
 function showLast(){const x=localStorage.getItem('sf49_last');$('#last').textContent=x?(()=>{const d=JSON.parse(x);return d.date+' · '+d.numbers.join(', ')+' · bester Tipp: '+d.best+' Richtige';})():'Noch kein Vergleich auf diesem Gerät gespeichert.';}
