@@ -38,6 +38,7 @@ input,select{width:100%;background:var(--panel2);color:var(--txt);border:1px sol
 <section id="pruefen" class="hidden"><div class="card"><h2>Ziehung vergleichen</h2><p class="muted">Wähle sechs Zahlen aus. Das Datum wird gespeichert. Superzahl und Auszahlungsstufen werden in dieser Version bewusst nicht bewertet.</p><label for="drawdate">Ziehungsdatum</label><input id="drawdate" type="date"><div id="grid" class="grid"></div><button class="btn primary" id="check">Mit V17 vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
 <section id="statistik" class="hidden">
 <div class="card"><h2>Historische Datenbank 1955–2026</h2><div class="stats"><div class="stat"><b id="drawcount">–</b><span>Ziehungen</span></div><div class="stat"><b id="datefrom">–</b><span>Erste Ziehung</span></div><div class="stat"><b id="dateto">–</b><span>Letzte Ziehung</span></div><div class="stat"><b id="supercount">–</b><span>Ziehungen mit Superzahl</span></div></div><p id="historyStatus" class="muted">Historische Daten werden geladen …</p></div>
+<div class="card"><h2>V17-Rückblick auf historische Ziehungen</h2><p class="muted">Vergleich des festen 48er-Portfolios mit jeder gespeicherten Ziehung. Gezählt wird pro Ziehung nur der beste Treffer eines der 48 Tippfelder. Dies ist ein rückblickender Test, keine Prognose und keine tatsächliche Gewinnauszahlung.</p><div class="stats"><div class="stat"><b id="bt3">–</b><span>Ziehungen mit mindestens 3 Treffern</span></div><div class="stat"><b id="bt4">–</b><span>Ziehungen mit mindestens 4 Treffern</span></div><div class="stat"><b id="bt5">–</b><span>Ziehungen mit mindestens 5 Treffern</span></div><div class="stat"><b id="bt6">–</b><span>Ziehungen mit 6 Treffern</span></div><div class="stat"><b id="btavg">–</b><span>Ø beste Treffer je Ziehung</span></div></div><div id="backtestStatus" class="muted">Wird berechnet, sobald Portfolio und Ziehungsdaten geladen sind.</div></div>
 <div class="card"><h2>Zahlenhäufigkeit</h2><p class="muted">Anzahl der Erscheinungen jeder Hauptzahl in der geladenen historischen Datenbasis. Reine Rückschau, keine Prognose.</p><div id="freq" class="muted">Noch nicht geladen.</div></div>
 <div class="card"><h2>Letzte gespeicherte Ziehungen</h2><div id="recent" class="muted">Noch nicht geladen.</div></div>
 <div class="card"><h2>Ziehung nach Datum suchen</h2><label for="historyDate">Datum</label><input id="historyDate" type="date"><button class="btn secondary" id="findDraw">Ziehung anzeigen</button><div id="foundDraw"></div></div>
@@ -57,7 +58,7 @@ input,select{width:100%;background:var(--panel2);color:var(--txt);border:1px sol
 let T=[],chosen=[],generated=[],history=[],prizes=[];
 const $=s=>document.querySelector(s);
 const balls=a=>a.map(n=>'<span class="ball">'+n+'</span>').join('');
-async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
+async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
  
 async function loadHistory(){
  try{
@@ -71,7 +72,7 @@ async function loadHistory(){
   const freq=Array(50).fill(0);history.forEach(d=>d.numbers.forEach(n=>freq[n]++));
   const max=Math.max(...freq.slice(1));
   $('#freq').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<div style="display:grid;grid-template-columns:28px 1fr 48px;gap:8px;align-items:center;margin:5px 0"><b>'+n+'</b><div style="height:9px;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="height:9px;width:'+(freq[n]/max*100)+'%;background:var(--green)"></div></div><span class="small">'+freq[n]+'</span></div>').join('');
-  $('#recent').innerHTML=history.slice(-10).reverse().map(d=>'<div class="tip"><span class="small">'+d.date+'</span><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">'+d.superzahl+'</span>':'')+'</div></div>').join('');
+  calculateBacktest();$('#recent').innerHTML=history.slice(-10).reverse().map(d=>'<div class="tip"><span class="small">'+d.date+'</span><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">'+d.superzahl+'</span>':'')+'</div></div>').join('');
  }catch(e){$('#historyStatus').textContent='Fehler beim Laden: '+e.message;}
 }
 async function loadPrizes(){
@@ -86,6 +87,18 @@ async function loadPrizes(){
   const agg={};prizes.forEach(row=>{const c=row[1];if(!agg[c])agg[c]={draws:0,winners:0,sum:0};agg[c].draws++;agg[c].winners+=Number(row[2]||0);agg[c].sum+=Number(row[3]||0)*Number(row[2]||0);});
   $('#prizeTable').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Klasse</th><th align="right">Ziehungen</th><th align="right">Gewinner</th><th align="right">Ausschüttung*</th></tr>'+Object.keys(labels).map(c=>'<tr><td>'+labels[c]+'</td><td align="right">'+(agg[c]?.draws||0)+'</td><td align="right">'+(agg[c]?.winners||0).toLocaleString('de-DE')+'</td><td align="right">'+(agg[c]?.sum||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'})+'</td></tr>').join('')+'</table><p class="small">* Rechnerische Summe aus Gewinnerzahl × Quote je Gewinner; nur soweit die Quelle Werte enthält.</p>';
  }catch(e){$('#prizeStatus').textContent='Gewinnquoten konnten nicht geladen werden: '+e.message;}
+}
+function calculateBacktest(){
+ if(!history.length||T.length!==48)return;
+ const counts=Array(7).fill(0);let total=0;
+ for(const d of history){let best=0;for(const t of T){let hits=0;for(const n of t.numbers)if(d.numbers.includes(n))hits++;if(hits>best)best=hits;}counts[best]++;total+=best;}
+ const fmt=n=>n.toLocaleString('de-DE');
+ $('#bt3').textContent=fmt(counts.slice(3).reduce((a,b)=>a+b,0));
+ $('#bt4').textContent=fmt(counts.slice(4).reduce((a,b)=>a+b,0));
+ $('#bt5').textContent=fmt(counts.slice(5).reduce((a,b)=>a+b,0));
+ $('#bt6').textContent=fmt(counts[6]);
+ $('#btavg').textContent=(total/history.length).toLocaleString('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3});
+ $('#backtestStatus').textContent='Ausgewertet: '+fmt(history.length)+' Ziehungen und 48 Tippfelder je Ziehung. Trefferverteilung (bester Tipp): 0='+fmt(counts[0])+', 1='+fmt(counts[1])+', 2='+fmt(counts[2])+', 3='+fmt(counts[3])+', 4='+fmt(counts[4])+', 5='+fmt(counts[5])+', 6='+fmt(counts[6])+'.';
 }
 function findHistoricalDraw(){const date=$('#historyDate').value;const d=history.find(x=>x.date===date);$('#foundDraw').innerHTML=d?'<div class="result"><b>'+d.date+'</b><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">SZ '+d.superzahl+'</span>':'<span class="small">Keine Superzahl in Quelldaten</span>')+'</div></div>':'<p class="muted">Für dieses Datum ist in der Datenbank keine Ziehung enthalten.</p>';}
 \nfunction renderTips(){$('#alltips').innerHTML=T.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+String(t.tip).padStart(2,'0')+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div><span class="pill">V17</span></div>').join('');}
