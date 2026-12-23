@@ -147,7 +147,7 @@ function renderAdvancedStats(){
  $('#structure').innerHTML=metric('Gerade Zahlen',even)+metric('Ungerade Zahlen',odd)+metric('Zahlen 1–24',low)+metric('Zahlen 25–49',high);
 }
 function checkHistoricalCombination(){
- const nums=($('#comboInput').value.match(/\\d+/g)||[]).map(Number);
+ const nums=($('#comboInput').value.match(/\d+/g)||[]).map(Number);
  if(nums.length!==6||new Set(nums).size!==6||nums.some(n=>n<1||n>49)){
   $('#comboResult').innerHTML='<p class="warn">Bitte genau sechs unterschiedliche Zahlen von 1 bis 49 eingeben.</p>';return;
  }
