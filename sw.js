@@ -1,5 +1,5 @@
-const CACHE='sf49-v17-test-01';
-const CORE=['./','./index.html','./manifest.webmanifest','./portfolio-v17.csv','./icon-192.png','./icon-512.png'];
+const CACHE='sf49-v17-test-02';
+const CORE=['./','./index.html','./manifest.webmanifest','./portfolio-v17.csv','./historical-draws-1955-2026.csv','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',event=>{
