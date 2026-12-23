@@ -1,0 +1,32 @@
+{
+  "project": "SIX FACTOR 49",
+  "dataset": "historical-draws-1955-2026.csv",
+  "source_file": "SIX_FACTOR_49_Datenintegration_1955-2026_V11.xlsx",
+  "source_sheet": "Bereinigte Ziehungen",
+  "date_range": {
+    "from": "1955-10-09",
+    "to": "2026-12-19"
+  },
+  "draw_count": 5074,
+  "columns": [
+    "Datum",
+    "Zahl_1",
+    "Zahl_2",
+    "Zahl_3",
+    "Zahl_4",
+    "Zahl_5",
+    "Zahl_6"
+  ],
+  "separator": ";",
+  "encoding": "UTF-8",
+  "superzahl_available": false,
+  "validation": {
+    "duplicate_dates": 0,
+    "missing_values": 0,
+    "numbers_in_range_1_49": true,
+    "six_distinct_numbers_per_draw": true,
+    "dates_sorted": true
+  },
+  "sha256": "d4440159ac19fac1e9370d191907f3f10573fee6886b2b15467b7b0a569137f2",
+  "caveat": "Historical descriptive data only. No predictive advantage. Superzahl is not present in source and was not imputed."
+}
