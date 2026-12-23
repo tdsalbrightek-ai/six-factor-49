@@ -57,7 +57,7 @@ async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{ca
 async function loadHistory(){
  try{
   const res=await fetch('./historical-draws-1955-2026.csv',{cache:'no-store'});if(!res.ok)throw Error('CSV konnte nicht geladen werden');
-  const lines=(await res.text()).trim().split(/\\r?\\n/);const parsed=lines.slice(1).map(line=>line.split(';'));
+  const lines=(await res.text()).trim().split(/\r?\n/);const parsed=lines.slice(1).map(line=>line.split(';'));
   history=parsed.map(row=>({date:row[0],numbers:row.slice(1,7).map(Number)}));
   const valid=history.length===5074&&history.every(d=>d.numbers.length===6&&new Set(d.numbers).size===6&&d.numbers.every(n=>n>=1&&n<=49));
   if(!valid)throw Error('Datenprüfung fehlgeschlagen: Anzahl oder Zahlenformat stimmt nicht');
