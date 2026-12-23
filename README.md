@@ -1,9 +1,9 @@
-# SIX FACTOR 49 – V17-Testzweig
+# SIX FACTOR 49 – V18-Testzweig
 
 Dieser Branch **v17-test** ist eine getrennte Testumgebung. Der bestehende Branch **main** bleibt unverändert.
 
 ## Aktueller Inhalt
-- `index.html`: mobile Web-App mit V17-Portfolio, Zufallsgenerator, Tippvergleich, Ziehungsstatistik, Datumsuche und rückblickendem V17-Portfoliovergleich.
+- `index.html`: mobile Web-App mit V17-Portfolio, Zufallsgenerator, Tippvergleich, Ziehungsarchiv, Statistikfiltern nach Jahr und Ziehungstag, Zahlenhäufigkeit, häufigsten Zahlenpaaren, Ziehungsstruktur, historischem Kombinationscheck und rückblickendem V17-Portfoliovergleich.
 - `portfolio-v17.csv`: 48 korrigierte Tippfelder aus V17 Alpha.
 - `historical-draws-1955-2026.csv`: 5.074 historische Ziehungen mit sechs Hauptzahlen und Superzahl-Spalte (nur dort befüllt, wo Quelldaten vorhanden sind).
 - `historical-draws-metadata.json`: Herkunft, Prüfergebnisse und SHA-256-Prüfsumme der historischen Daten.
@@ -23,3 +23,14 @@ Diese Testfassung nimmt keine Einsätze an, vermittelt keine Spielverträge und 
 
 ## Mathematischer Hinweis
 Alle gültigen 6er-Kombinationen sind bei einer fairen Ziehung gleich wahrscheinlich. Häufigkeiten, vergangene Ziehungen und Portfolio-Abdeckung liefern keine verlässliche Vorhersage künftiger Ergebnisse.
+
+
+## V18 – Erweiterte Analysefunktionen
+- Statistikfilter nach Kalenderjahr und Ziehungstag (Mittwoch, Samstag, historischer Sonntag oder alle Ziehungen).
+- Dynamische Zahlenhäufigkeit auf Basis der gefilterten Ziehungen.
+- Top-15 der gemeinsam gezogenen Zahlenpaare.
+- Strukturübersicht: gerade/ungerade und Zahlen 1–24/25–49.
+- Historischer Kombinationscheck: exakte frühere Vorkommen und Verteilung von 0 bis 6 gemeinsamen Treffern.
+- Im Bereich „Prüfen“ kann eine historische Ziehung über ihr Datum direkt in die sechs Auswahlfelder übernommen werden.
+
+Alle neuen Kennzahlen werden lokal aus der vorhandenen Ziehungs-CSV berechnet. Sie beschreiben ausschließlich historische Daten und stellen keine Vorhersage oder höhere Gewinnwahrscheinlichkeit dar. Die V18-Änderungen liegen ausschließlich im Branch `v17-test`; der Branch `main` wurde nicht verändert.
