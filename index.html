@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – transparente LOTTO-6aus49 Analyse- und Test-App">
-<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – Testversion</title>
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18 Testversion</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -22,7 +22,7 @@ input,select{width:100%;background:var(--panel2);color:var(--txt);border:1px sol
 @media(min-width:560px){.grid{grid-template-columns:repeat(10,1fr)}}
 </style></head>
 <body>
-<header><h1>SIX FACTOR 49</h1><p>V17-Testzweig · Daten & Berechnungen nachvollziehbar</p></header>
+<header><h1>SIX FACTOR 49</h1><p>V18-Testzweig · erweiterte Statistik & nachvollziehbare Analysen</p></header>
 <main>
 <div class="notice"><b>TESTVERSION – keine Spielvermittlung.</b> Keine Gewinnversprechen. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Chance. Statistische Auswertungen beschreiben nur die Vergangenheit.</div>
 <nav>
@@ -35,11 +35,15 @@ input,select{width:100%;background:var(--panel2);color:var(--txt);border:1px sol
 </section>
 <section id="tipps" class="hidden"><div class="card"><div class="row"><h2>Portfolio V17 Alpha</h2><span class="pill">48 × 6</span></div><div id="alltips" class="muted">Portfolio wird geladen …</div></div></section>
 <section id="generator" class="hidden"><div class="card"><h2>Neue Zufallstipps</h2><p class="muted">Erzeugt gültige, unterschiedliche 6er-Kombinationen aus 1–49. Keine Häufigkeitsgewichtung und keine Vorhersage. Die Kombinationen sind nicht als bessere Chancen zu verstehen.</p><label for="count">Anzahl Tippfelder</label><select id="count"><option>6</option><option selected>12</option><option>24</option><option>48</option></select><button class="btn primary" id="make">Zufallstipps erzeugen</button><div id="generated"></div><button class="btn secondary" id="export" disabled>CSV exportieren</button></div></section>
-<section id="pruefen" class="hidden"><div class="card"><h2>Ziehung vergleichen</h2><p class="muted">Wähle sechs Zahlen aus. Das Datum wird gespeichert. Superzahl und Auszahlungsstufen werden in dieser Version bewusst nicht bewertet.</p><label for="drawdate">Ziehungsdatum</label><input id="drawdate" type="date"><div id="grid" class="grid"></div><button class="btn primary" id="check">Mit V17 vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
+<section id="pruefen" class="hidden"><div class="card"><h2>Ziehung vergleichen</h2><p class="muted">Wähle sechs Zahlen aus. Das Datum wird gespeichert. Superzahl und Auszahlungsstufen werden in dieser Version bewusst nicht bewertet.</p><label for="drawdate">Ziehungsdatum</label><input id="drawdate" type="date"><button class="btn secondary" id="loadDrawIntoCheck">Historische Ziehung übernehmen</button><div id="grid" class="grid"></div><button class="btn primary" id="check">Mit V17 vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
 <section id="statistik" class="hidden">
 <div class="card"><h2>Historische Datenbank 1955–2026</h2><div class="stats"><div class="stat"><b id="drawcount">–</b><span>Ziehungen</span></div><div class="stat"><b id="datefrom">–</b><span>Erste Ziehung</span></div><div class="stat"><b id="dateto">–</b><span>Letzte Ziehung</span></div><div class="stat"><b id="supercount">–</b><span>Ziehungen mit Superzahl</span></div></div><p id="historyStatus" class="muted">Historische Daten werden geladen …</p></div>
 <div class="card"><h2>V17-Rückblick auf historische Ziehungen</h2><p class="muted">Vergleich des festen 48er-Portfolios mit jeder gespeicherten Ziehung. Gezählt wird pro Ziehung nur der beste Treffer eines der 48 Tippfelder. Dies ist ein rückblickender Test, keine Prognose und keine tatsächliche Gewinnauszahlung.</p><div class="stats"><div class="stat"><b id="bt3">–</b><span>Ziehungen mit mindestens 3 Treffern</span></div><div class="stat"><b id="bt4">–</b><span>Ziehungen mit mindestens 4 Treffern</span></div><div class="stat"><b id="bt5">–</b><span>Ziehungen mit mindestens 5 Treffern</span></div><div class="stat"><b id="bt6">–</b><span>Ziehungen mit 6 Treffern</span></div><div class="stat"><b id="btavg">–</b><span>Ø beste Treffer je Ziehung</span></div></div><div id="backtestStatus" class="muted">Wird berechnet, sobald Portfolio und Ziehungsdaten geladen sind.</div></div>
-<div class="card"><h2>Zahlenhäufigkeit</h2><p class="muted">Anzahl der Erscheinungen jeder Hauptzahl in der geladenen historischen Datenbasis. Reine Rückschau, keine Prognose.</p><div id="freq" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Analysefilter</h2><p class="muted">Die folgenden Auswertungen beziehen sich auf die ausgewählten historischen Ziehungen. Filter verändern keine Quelldaten.</p><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><label for="statYear">Zeitraum</label><select id="statYear"><option value="all">Gesamter Zeitraum</option></select></div><div><label for="statDay">Ziehungstag</label><select id="statDay"><option value="all">Alle Ziehungen</option><option value="3">Mittwoch</option><option value="6">Samstag</option><option value="0">Sonntag (historisch)</option></select></div></div><div id="filterCount" class="small">Alle geladenen Ziehungen.</div></div>
+<div class="card"><h2>Zahlenhäufigkeit</h2><p class="muted">Anzahl der Erscheinungen jeder Hauptzahl im gewählten Zeitraum. Reine Rückschau, keine Prognose.</p><div id="freq" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Häufigste Zahlenpaare</h2><p class="muted">Wie oft zwei Hauptzahlen gemeinsam in einer Ziehung vorkamen. Es werden nur die häufigsten Paare im gewählten Zeitraum gezeigt.</p><div id="pairs" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Ziehungsstruktur</h2><p class="muted">Verteilung von geraden/ungeraden Zahlen und Zahlen von 1–24 bzw. 25–49. Das sind Beschreibungen der Vergangenheit, keine Auswahlregeln.</p><div id="structure" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Eigene Kombination historisch prüfen</h2><p class="muted">Gib sechs Zahlen ein. Die App sucht, ob genau diese Kombination in der gewählten Datenbasis bereits vorgekommen ist und zeigt die Anzahl gemeinsamer Treffer mit den historischen Ziehungen.</p><label for="comboInput">Sechs Zahlen (z. B. 4, 12, 19, 27, 35, 44)</label><input id="comboInput" placeholder="4, 12, 19, 27, 35, 44"><button class="btn secondary" id="comboCheck">Kombination prüfen</button><div id="comboResult"></div></div>
 <div class="card"><h2>Letzte gespeicherte Ziehungen</h2><div id="recent" class="muted">Noch nicht geladen.</div></div>
 <div class="card"><h2>Ziehung nach Datum suchen</h2><label for="historyDate">Datum</label><input id="historyDate" type="date"><button class="btn secondary" id="findDraw">Ziehung anzeigen</button><div id="foundDraw"></div></div>
 </section>
@@ -84,7 +88,7 @@ async function loadHistory(){
   const freq=Array(50).fill(0);history.forEach(d=>d.numbers.forEach(n=>freq[n]++));
   const max=Math.max(...freq.slice(1));
   $('#freq').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<div style="display:grid;grid-template-columns:28px 1fr 48px;gap:8px;align-items:center;margin:5px 0"><b>'+n+'</b><div style="height:9px;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="height:9px;width:'+(freq[n]/max*100)+'%;background:var(--green)"></div></div><span class="small">'+freq[n]+'</span></div>').join('');
-  calculateBacktest();$('#recent').innerHTML=history.slice(-10).reverse().map(d=>'<div class="tip"><span class="small">'+d.date+'</span><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">'+d.superzahl+'</span>':'')+'</div></div>').join('');
+  calculateBacktest();populateStatFilters();renderAdvancedStats();$('#recent').innerHTML=history.slice(-10).reverse().map(d=>'<div class="tip"><span class="small">'+d.date+'</span><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">'+d.superzahl+'</span>':'')+'</div></div>').join('');
  }catch(e){$('#historyStatus').textContent='Fehler beim Laden: '+e.message;}
 }
 async function loadPrizes(){
@@ -112,6 +116,53 @@ function calculateBacktest(){
  $('#btavg').textContent=(total/history.length).toLocaleString('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3});
  $('#backtestStatus').textContent='Ausgewertet: '+fmt(history.length)+' Ziehungen und 48 Tippfelder je Ziehung. Trefferverteilung (bester Tipp): 0='+fmt(counts[0])+', 1='+fmt(counts[1])+', 2='+fmt(counts[2])+', 3='+fmt(counts[3])+', 4='+fmt(counts[4])+', 5='+fmt(counts[5])+', 6='+fmt(counts[6])+'.';
 }
+function filteredHistory(){
+ const year=$('#statYear')?.value||'all',day=$('#statDay')?.value||'all';
+ return history.filter(d=>{
+  if(year!=='all'&&d.date.slice(0,4)!==year)return false;
+  if(day!=='all'&&String(new Date(d.date+'T00:00:00Z').getUTCDay())!==day)return false;
+  return true;
+ });
+}
+function populateStatFilters(){
+ const sel=$('#statYear');if(!sel)return;
+ const years=[...new Set(history.map(d=>d.date.slice(0,4)))].sort();
+ sel.innerHTML='<option value="all">Gesamter Zeitraum</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+ $('#statYear').onchange=renderAdvancedStats;$('#statDay').onchange=renderAdvancedStats;
+}
+function renderAdvancedStats(){
+ if(!history.length)return;
+ const data=filteredHistory();$('#filterCount').textContent=data.length.toLocaleString('de-DE')+' von '+history.length.toLocaleString('de-DE')+' Ziehungen im Filter.';
+ if(!data.length){['freq','pairs','structure'].forEach(id=>$('#'+id).textContent='Keine Ziehungen für diese Filterauswahl.');return;}
+ const freq=Array(50).fill(0);data.forEach(d=>d.numbers.forEach(n=>freq[n]++));
+ const max=Math.max(...freq.slice(1));
+ $('#freq').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<div style="display:grid;grid-template-columns:28px 1fr 52px;gap:8px;align-items:center;margin:5px 0"><b>'+n+'</b><div style="height:9px;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="height:9px;width:'+(freq[n]/max*100)+'%;background:var(--green)"></div></div><span class="small">'+freq[n]+'</span></div>').join('');
+ const pairs={};data.forEach(d=>{const a=[...d.numbers].sort((x,y)=>x-y);for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const k=a[i]+' + '+a[j];pairs[k]=(pairs[k]||0)+1;}});
+ const top=Object.entries(pairs).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de')).slice(0,15);
+ $('#pairs').innerHTML=top.map(([p,n],i)=>'<div class="tip"><span><b>'+(i+1)+'.</b> '+p+'</span><b>'+n.toLocaleString('de-DE')+'×</b></div>').join('');
+ let even=0,odd=0,low=0,high=0;
+ data.forEach(d=>d.numbers.forEach(n=>{if(n%2===0)even++;else odd++;if(n<=24)low++;else high++;}));
+ const total=data.length*6;
+ const metric=(label,n)=>'<div class="tip"><span>'+label+'</span><b>'+n.toLocaleString('de-DE')+' ('+(n/total*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %)</b></div>';
+ $('#structure').innerHTML=metric('Gerade Zahlen',even)+metric('Ungerade Zahlen',odd)+metric('Zahlen 1–24',low)+metric('Zahlen 25–49',high);
+}
+function checkHistoricalCombination(){
+ const nums=($('#comboInput').value.match(/\\d+/g)||[]).map(Number);
+ if(nums.length!==6||new Set(nums).size!==6||nums.some(n=>n<1||n>49)){
+  $('#comboResult').innerHTML='<p class="warn">Bitte genau sechs unterschiedliche Zahlen von 1 bis 49 eingeben.</p>';return;
+ }
+ const sorted=[...nums].sort((a,b)=>a-b),data=filteredHistory();
+ const exact=data.filter(d=>d.numbers.every(n=>sorted.includes(n)));
+ const dist=Array(7).fill(0);
+ data.forEach(d=>{const hits=d.numbers.filter(n=>sorted.includes(n)).length;dist[hits]++;});
+ $('#comboResult').innerHTML='<div class="result"><b>'+sorted.join(' · ')+'</b><p>Exakt gleiche Kombination: <b>'+exact.length+'×</b></p><p>Historisch gemeinsame Treffer:</p>'+dist.map((n,i)=>'<div class="tip"><span>'+i+' Richtige</span><b>'+n.toLocaleString('de-DE')+'</b></div>').join('')+'<p class="small">Die Häufigkeit vergangener Treffer verändert nicht die Wahrscheinlichkeit einer zukünftigen Ziehung.</p></div>';
+}
+function loadDrawIntoCheck(){
+ const d=history.find(x=>x.date===$('#drawdate').value);
+ if(!d){$('#checkres').innerHTML='<p class="warn">Für dieses Datum ist keine historische Ziehung vorhanden.</p>';return;}
+ chosen=[...d.numbers].sort((a,b)=>a-b);renderGrid();
+ $('#checkres').innerHTML='<div class="result">Historische Hauptzahlen vom '+d.date+' übernommen. Klicke jetzt auf „Mit V17 vergleichen“.</div>';
+}
 function findHistoricalDraw(){const date=$('#historyDate').value;const d=history.find(x=>x.date===date);$('#foundDraw').innerHTML=d?'<div class="result"><b>'+d.date+'</b><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">SZ '+d.superzahl+'</span>':'<span class="small">Keine Superzahl in Quelldaten</span>')+'</div></div>':'<p class="muted">Für dieses Datum ist in der Datenbank keine Ziehung enthalten.</p>';}
 \nfunction renderTips(){$('#alltips').innerHTML=T.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+String(t.tip).padStart(2,'0')+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div><span class="pill">V17</span></div>').join('');}
 function renderGrid(){$('#grid').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<button class="numbtn '+(chosen.includes(n)?'sel':'')+'" data-n="'+n+'">'+n+'</button>').join('');document.querySelectorAll('.numbtn').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(chosen.includes(n))chosen=chosen.filter(x=>x!==n);else if(chosen.length<6)chosen.push(n);chosen.sort((a,b)=>a-b);renderGrid();});}
@@ -122,6 +173,6 @@ $('#generated').innerHTML='<div class="result"><b>'+generated.length+' gültige 
 function exportCSV(){const rows=['Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6',...generated.map(t=>[t.tip,...t.numbers].join(';'))];const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SIX_FACTOR_49_Zufallstipps.csv';a.click();URL.revokeObjectURL(a.href);}
 function check(){if(T.length!==48){$('#checkres').innerHTML='<p class="warn">Portfolio noch nicht geladen.</p>';return;}if(chosen.length!==6){$('#checkres').innerHTML='<p class="warn">Bitte genau sechs Zahlen auswählen.</p>';return;}const r=T.map(t=>({...t,hits:t.numbers.filter(x=>chosen.includes(x)).length})).sort((a,b)=>b.hits-a.hits||a.tip-b.tip);const date=$('#drawdate').value||new Date().toISOString().slice(0,10);saveLast({date,numbers:[...chosen],best:r[0].hits});$('#checkres').innerHTML='<div class="result"><b>Vergleich abgeschlossen</b><br><span class="good">Bester Treffer: '+r[0].hits+' Richtige</span></div>'+r.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+t.tip+'</div><div class="ballrow">'+t.numbers.map(x=>'<span class="ball" style="'+(chosen.includes(x)?'background:var(--green)':'')+'">'+x+'</span>').join('')+'</div></div><b>'+t.hits+' Richtige</b></div>').join('');}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['start','tipps','generator','pruefen','statistik','gewinne','hilfe','info'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));});
-$('#findDraw').onclick=findHistoricalDraw;$('#make').onclick=make;$('#export').onclick=exportCSV;$('#check').onclick=check;$('#reset').onclick=()=>{chosen=[];renderGrid();$('#checkres').innerHTML='';};renderGrid();showLast();loadPortfolio();loadHistory();loadPrizes();
+$('#findDraw').onclick=findHistoricalDraw;$('#comboCheck').onclick=checkHistoricalCombination;$('#loadDrawIntoCheck').onclick=loadDrawIntoCheck;$('#make').onclick=make;$('#export').onclick=exportCSV;$('#check').onclick=check;$('#reset').onclick=()=>{chosen=[];renderGrid();$('#checkres').innerHTML='';};renderGrid();showLast();loadPortfolio();loadHistory();loadPrizes();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
