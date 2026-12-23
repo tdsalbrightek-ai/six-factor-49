@@ -1,25 +1,39 @@
-SIX FACTOR 49 – Android-Test-App (PWA-Paket)
+SIX FACTOR 49 – GitHub-Uploadpaket
 
-WICHTIG: Das ZIP ist ein Website-/PWA-Paket, keine direkt installierbare APK.
-Die App muss zuerst auf einer HTTPS-Adresse veröffentlicht werden. Die enthaltene Manifest-Datei hat jetzt App-Icons in 192x192 und 512x512 sowie einen Service Worker für den Offline-Grundbetrieb.
+DIESES PAKET IST VORBEREITET
+Es enthält die Website-Dateien und die beiden fehlenden App-Symbole. Es ist eine Website/PWA, keine APK.
 
-Veröffentlichen:
-- Lege alle Dateien und Ordner aus diesem ZIP in das Hauptverzeichnis eines GitHub-Repositories.
-- Aktiviere im Repository Settings > Pages > Deploy from a branch > main > /(root) > Save.
-- Warte, bis GitHub Pages die Website veröffentlicht hat. Die URL wird in Settings > Pages angezeigt.
-- GitHub Pages stellt die Seite über HTTPS bereit. Das Repository und der veröffentlichte App-Inhalt sind öffentlich sichtbar.
+WAS IM PAKET ENTHALTEN IST
+- index.html
+- data.json
+- manifest.webmanifest
+- sw.js
+- icons/icon-192.png
+- icons/icon-512.png
+- README.md
 
-Auf Samsung installieren:
-1. Die veröffentlichte HTTPS-Adresse in Google Chrome öffnen (nicht in einem In-App-Browser).
-2. Chrome-Menü ⋮ öffnen.
-3. „App installieren“ bzw. „Installieren und Verknüpfung erstellen“ auswählen.
-4. Danach erscheint SIX FACTOR 49 im App-Menü und auf dem Startbildschirm.
+SO KOMMT ES ZU GITHUB
+1. ZIP-Datei auf dem Handy herunterladen und entpacken.
+2. Im GitHub-Repository Six-Factor-49 den Branch „main“ öffnen.
+3. Die Dateien aus dem entpackten Ordner in das Hauptverzeichnis des Repositorys hochladen.
+   Wichtig: Den Ordner „icons“ als Ordner mit beiden PNG-Dateien hochladen.
+4. Vorhandene Dateien gleichen Namens ersetzen.
+5. Änderungen mit „Commit changes“ speichern.
 
-Updates:
-Wenn später eine neue Version auf GitHub Pages veröffentlicht wird, lädt der Browser die aktualisierten App-Dateien beim nächsten Besuch/Neustart. Die lokale Ziehungsdatenbank bleibt im Browser-Speicher erhalten, soweit Browserdaten nicht gelöscht werden.
+GITHUB PAGES
+1. Repository Settings öffnen.
+2. Pages auswählen.
+3. Source: „Deploy from a branch“.
+4. Branch: „main“ und Ordner „/(root)“ auswählen.
+5. Save drücken und warten, bis GitHub Pages die HTTPS-Adresse anzeigt.
 
-Automatische Ziehungsdaten:
-Der Datenabruf erfolgt beim Öffnen der App oder über „Jetzt Daten aktualisieren“. Für Hintergrundabrufe bei geschlossener App ist ein zusätzlicher Serverdienst erforderlich. Die aktuelle Datenquelle ist ein nicht-offizielles öffentliches Archiv; Ergebnisse bitte mit LOTTO.de/LOTTO BW prüfen.
+APP AUF DEM SAMSUNG
+Die HTTPS-Adresse in Chrome öffnen. Im Chrome-Menü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ auswählen.
 
-Datenschutz:
-Die Test-App speichert lokal im Browser. Das GitHub-Pages-Repository ist öffentlich, daher keine privaten Daten oder persönlichen Ziehungsnotizen in die veröffentlichten Dateien eintragen.
+WICHTIGER PROJEKTSTAND
+Die enthaltene Web-App ist weiterhin Portfolio V7 (48 Tippfelder, 30er-Pool). Das ist nicht die spätere V16-Beta-Version.
+Die Datei data.json enthält die V7-Portfolio-Daten, nicht alle historischen Ziehungen.
+Die separate historische Excel-Datei umfasst 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026. Die Superzahl ist darin nicht als eigene befüllte Spalte vorhanden.
+
+Keine Gewinnvorhersage: Historische Häufigkeiten und Portfolio-Strukturen erhöhen nicht die Wahrscheinlichkeit einer bestimmten Ziehung.
+GitHub Pages ist öffentlich. Keine privaten Daten hochladen.
