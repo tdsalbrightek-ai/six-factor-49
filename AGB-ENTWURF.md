@@ -57,3 +57,16 @@ Eine Regelung hierzu darf erst nach Prüfung der Betreiberstruktur und Zielgrupp
 - Impressum, Datenschutzerklärung, Widerrufsbelehrung (falls einschlägig), Verbraucherinformationen und ggf. glücksspielrechtliche Erlaubnisse
 
 **Wichtige Grenze:** Diese Prüffassung ist keine Rechtsberatung und keine Freigabe für eine Tippgemeinschaft, Spielvermittlung, Zahlungsabwicklung oder Gewinnbeteiligung. Solche Funktionen bleiben bis zur gesonderten glücksspiel- und verbraucherrechtlichen Prüfung deaktiviert.
+
+
+## 13. Rechtlicher Prüfhinweis – Deutschland
+Der konkrete Funktionsumfang entscheidet über die rechtliche Einordnung. Nach § 3 Abs. 8 GlüStV 2021 kann insbesondere das gewinnorientierte Zusammenführen von Spielinteressenten zu Spielgemeinschaften mit anschließender Vermittlung ihrer Spielbeteiligung eine gewerbliche Spielvermittlung darstellen. § 4 Abs. 1 GlüStV 2021 stellt die Veranstaltung und Vermittlung öffentlicher Glücksspiele grundsätzlich unter Erlaubnisvorbehalt. Deshalb bleiben Registrierung für Spielgemeinschaften, Einsatzsammlung, Weiterleitung von Spieleinsätzen, Spielscheinverwaltung, Gewinnannahme/-auszahlung und Provisionen in dieser Testfassung deaktiviert.
+
+Für geschäftsmäßige digitale Dienste sind die einschlägigen Informationspflichten – insbesondere § 5 DDG, soweit dessen Voraussetzungen erfüllt sind – anhand der tatsächlichen Betreiber- und Angebotsstruktur zu prüfen. Ein bloßer AGB-Text ersetzt weder ein ordnungsgemäßes Impressum noch eine Datenschutzerklärung.
+
+Amtliche bzw. staatliche Fundstellen zur Prüfung:
+- [§ 5 DDG – Allgemeine Informationspflichten](https://www.gesetze-im-internet.de/ddg/__5.html)
+- [Glücksspielstaatsvertrag 2021 – insbesondere §§ 3, 4 und 19](https://www.gesetze-bayern.de/Content/Document/StVGlueStV2021/true)
+- [Gemeinsame Glücksspielbehörde der Länder – erlaubnisfähiges Glücksspiel](https://www.gluecksspiel-behoerde.de/de/fuer-spielende/erlaubnisfaehiges-gluecksspiel)
+
+Diese Hinweise sind keine abschließende rechtliche Bewertung des geplanten Modells. Vor Aktivierung einer Gemeinschafts- oder Zahlungsfunktion ist eine individuelle Prüfung durch im Glücksspielrecht erfahrene Rechtsberatung erforderlich.
