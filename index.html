@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – persönliche LOTTO-Test-App">
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:780px;margin:auto;padding:23px 17px 14px}h1{font-size:25px;letter-spacing:.09em;margin:0}header p{font-size:12px;color:var(--muted);margin:5px 0}
+main{max-width:780px;margin:auto;padding:0 13px 70px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;padding:9px 0;background:#0a1220ee;z-index:3}
+button,select,input{font:inherit}.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:11px;padding:10px 8px;cursor:pointer}.tab{font-size:12px}.tab.active{background:var(--green);color:#082019;border-color:var(--green);font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}h2{font-size:17px;margin:0 0 11px}.muted,.small{color:var(--muted);font-size:12px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--panel2);padding:11px;border-radius:11px}.stat b{display:block;color:var(--green);font-size:21px}.stat span{font-size:10px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.ballrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.ball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e8edf5;color:#142033;font-weight:800;font-size:13px}.sz{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#33230a;font-weight:900}
+.tip{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}.tip:last-child{border:0}
+.btn.primary{background:var(--green);color:#082019;border:0;font-weight:800;width:100%;margin-top:9px}.btn.secondary{width:100%;margin-top:8px}.btn.smallbtn{padding:7px 10px;font-size:12px}
+select,input{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:11px 0}.numbtn{aspect-ratio:1;border-radius:50%;padding:0;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-weight:800}.numbtn.sel{background:var(--green);color:#082019;border-color:var(--green)}
+.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted);font-size:11px}
+.result{background:var(--panel2);border-radius:11px;padding:11px;margin:8px 0}.hit{color:var(--green);font-weight:800}.warn{color:var(--gold)}.footer{font-size:11px;color:var(--muted);padding:14px 3px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(10,1fr)}}
+</style></head>
+<body>
+<header><h1>SIX FACTOR 49</h1><p>Persönliche Test-App · Portfolio V7 · Version 0.3</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="start">Start</button><button class="tab" data-tab="tipps">Tipps</button><button class="tab" data-tab="generator">Neue Tipps</button><button class="tab" data-tab="ziehung">Prüfen</button>
+</nav>
+<section id="start">
+<div class="card"><h2>Unser aktueller Stand</h2><div class="stats">
+<div class="stat"><b>48</b><span>V7-Kombinationen</span></div><div class="stat"><b>30</b><span>Zahlen im Pool</span></div><div class="stat"><b>435</b><span>Paare abgedeckt</span></div></div>
+<p class="muted" style="margin-bottom:0">Die App ist ein persönliches Testwerkzeug. Historische Daten und mathematische Abdeckung sagen die nächste Ziehung nicht voraus.</p></div>
+<div class="card"><h2>Letzte gespeicherte Ziehung</h2><div id="last" class="muted">Noch keine Ziehung gespeichert.</div></div>
+<div class="card"><h2>So verwenden wir die App</h2><p class="muted">Unter „Neue Tipps“ kannst du ein neues experimentelles Portfolio aus unserem 30er-Zahlenpool berechnen. Unter „Prüfen“ vergleichst du später die Gewinnzahlen mit deinem Portfolio.</p></div>
+</section>
+<section id="tipps" class="hidden"><div class="card"><div class="row"><h2>Alle V7-Tipps</h2><span class="pill">48 Stück</span></div><div id="alltips"></div></div></section>
+<section id="generator" class="hidden">
+<div class="card"><h2>Tipps für die nächste Ziehung</h2>
+<p class="muted">Der Generator baut ein neues, eigenständiges Test-Portfolio aus unserem 30er-Pool. Er verteilt Zahlen und Paare möglichst gleichmäßig und vermeidet zu ähnliche Tipps. Das ist eine mathematische Struktur-Optimierung, keine Vorhersage.</p>
+<label for="count">Wie viele neue Tippfelder?</label><select id="count"><option value="6">6 Tipps</option><option value="12" selected>12 Tipps</option><option value="24">24 Tipps</option><option value="48">48 Tipps</option></select>
+<button class="btn primary" id="make">Neues Portfolio berechnen</button>
+<div id="generated"></div>
+<button class="btn secondary" id="export" disabled>Neue Tipps als CSV speichern</button>
+</div>
+<div class="card"><h2>Unser 30er-Zahlenpool</h2><div id="pool" class="ballrow"></div><p class="muted">Dieser Pool stammt aus der bisherigen zeitgewichteten Auswertung bis 01.01.2022. Die Ziehungen ab 2022 sind noch nicht vollständig in der Trainingsbasis.</p></div>
+</section>
+<section id="ziehung" class="hidden"><div class="card"><h2>Gewinnzahlen eingeben</h2><p class="muted">Wähle sechs unterschiedliche Zahlen und die Superzahl.</p><div id="grid" class="grid"></div><label for="szin">Superzahl</label><select id="szin"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
+<button class="btn primary" id="check">Alle 48 V7-Tipps vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
+<div class="footer">Neue Portfolios werden lokal im Browser berechnet. Daten bleiben auf diesem Gerät. Keine automatische Verbindung zu LOTTO-Anbietern. Bitte nur mit festem, kleinem Budget spielen.</div>
+</main>
+<script>
+const DATA={"version": "0.2.0", "portfolio": "V7", "pool": [6, 11, 1, 31, 47, 5, 22, 29, 19, 10, 16, 25, 3, 15, 18, 41, 42, 7, 13, 24, 4, 49, 33, 36, 2, 46, 44, 38, 27, 43], "tips": [{"tip": 1, "numbers": [10, 15, 16, 24, 41, 44], "sz": 7}, {"tip": 2, "numbers": [2, 4, 19, 29, 36, 41], "sz": 4}, {"tip": 3, "numbers": [4, 11, 15, 18, 33, 42], "sz": 1}, {"tip": 4, "numbers": [3, 6, 27, 38, 41, 49], "sz": 8}, {"tip": 5, "numbers": [3, 15, 22, 27, 29, 31], "sz": 5}, {"tip": 6, "numbers": [2, 3, 4, 10, 24, 25], "sz": 2}, {"tip": 7, "numbers": [4, 6, 31, 33, 43, 46], "sz": 9}, {"tip": 8, "numbers": [7, 15, 18, 25, 44, 49], "sz": 6}, {"tip": 9, "numbers": [2, 3, 5, 6, 16, 18], "sz": 3}, {"tip": 10, "numbers": [10, 16, 19, 27, 31, 47], "sz": 0}, {"tip": 11, "numbers": [4, 5, 15, 22, 38, 46], "sz": 7}, {"tip": 12, "numbers": [2, 18, 22, 24, 33, 41], "sz": 4}, {"tip": 13, "numbers": [1, 3, 4, 5, 47, 49], "sz": 1}, {"tip": 14, "numbers": [7, 24, 31, 36, 38, 47], "sz": 8}, {"tip": 15, "numbers": [2, 13, 16, 25, 31, 46], "sz": 5}, {"tip": 16, "numbers": [6, 13, 25, 36, 41, 42], "sz": 2}, {"tip": 17, "numbers": [25, 29, 38, 42, 43, 46], "sz": 9}, {"tip": 18, "numbers": [6, 7, 10, 15, 29, 33], "sz": 6}, {"tip": 19, "numbers": [1, 7, 16, 38, 41, 43], "sz": 3}, {"tip": 20, "numbers": [2, 11, 29, 38, 44, 49], "sz": 0}, {"tip": 21, "numbers": [2, 7, 27, 44, 46, 47], "sz": 7}, {"tip": 22, "numbers": [5, 13, 27, 33, 41, 44], "sz": 4}, {"tip": 23, "numbers": [5, 16, 19, 33, 46, 49], "sz": 1}, {"tip": 24, "numbers": [1, 2, 15, 27, 36, 43], "sz": 8}, {"tip": 25, "numbers": [5, 6, 10, 31, 38, 44], "sz": 5}, {"tip": 26, "numbers": [2, 6, 13, 15, 19, 47], "sz": 2}, {"tip": 27, "numbers": [1, 4, 6, 7, 18, 27], "sz": 9}, {"tip": 28, "numbers": [18, 24, 29, 43, 47, 49], "sz": 6}, {"tip": 29, "numbers": [1, 10, 18, 19, 25, 38], "sz": 3}, {"tip": 30, "numbers": [7, 13, 19, 24, 42, 49], "sz": 0}, {"tip": 31, "numbers": [6, 11, 16, 19, 22, 43], "sz": 7}, {"tip": 32, "numbers": [4, 13, 16, 24, 27, 38], "sz": 4}, {"tip": 33, "numbers": [4, 7, 11, 25, 31, 41], "sz": 1}, {"tip": 34, "numbers": [5, 13, 18, 29, 31, 36], "sz": 8}, {"tip": 35, "numbers": [3, 11, 13, 33, 38, 47], "sz": 5}, {"tip": 36, "numbers": [3, 7, 10, 11, 36, 46], "sz": 2}, {"tip": 37, "numbers": [4, 16, 22, 36, 44, 47], "sz": 9}, {"tip": 38, "numbers": [5, 11, 22, 24, 27, 42], "sz": 6}, {"tip": 39, "numbers": [5, 11, 15, 25, 43, 47], "sz": 3}, {"tip": 40, "numbers": [10, 18, 41, 42, 46, 47], "sz": 0}, {"tip": 41, "numbers": [1, 6, 24, 36, 44, 46], "sz": 7}, {"tip": 42, "numbers": [5, 7, 19, 22, 25, 29], "sz": 4}, {"tip": 43, "numbers": [1, 3, 16, 29, 33, 42], "sz": 1}, {"tip": 44, "numbers": [3, 19, 31, 42, 43, 44], "sz": 8}, {"tip": 45, "numbers": [1, 2, 22, 31, 42, 49], "sz": 5}, {"tip": 46, "numbers": [1, 11, 13, 29, 41, 46], "sz": 2}, {"tip": 47, "numbers": [4, 10, 13, 22, 43, 49], "sz": 9}, {"tip": 48, "numbers": [10, 25, 27, 33, 36, 49], "sz": 6}]}, T=DATA.tips, POOL=DATA.pool;
+const $=s=>document.querySelector(s);let chosen=[], currentSelection=[];
+function balls(a){return a.map(n=>`<span class="ball">${n}</span>`).join("")}
+function renderTips(){ $("#alltips").innerHTML=T.map(t=>`<div class="tip"><div><div class="small">Tipp ${String(t.tip).padStart(2,"0")}</div><div class="ballrow">${balls(t.numbers)}</div></div><span class="sz">${t.sz}</span></div>`).join("");}
+function renderGrid(){ $("#grid").innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>`<button class="numbtn ${chosen.includes(n)?"sel":""}" data-n="${n}">${n}</button>`).join("");document.querySelectorAll(".numbtn").forEach(b=>b.onclick=()=>{let n=+b.dataset.n;if(chosen.includes(n))chosen=chosen.filter(x=>x!==n);else if(chosen.length<6)chosen.push(n);chosen.sort((a,b)=>a-b);renderGrid();});}
+function saveLast(v){localStorage.setItem("sf49_last",JSON.stringify(v));showLast();}
+function showLast(){let x=localStorage.getItem("sf49_last");$("#last").textContent=x?(()=>{let d=JSON.parse(x);return `${d.date}: ${d.numbers.join(", ")} · SZ ${d.sz} · bester Tipp: ${d.best} Richtige`})():"Noch keine Ziehung gespeichert.";}
+function make(){
+ const n=+$("#count").value;
+ const chosenTips=[];
+ const numCount=Object.fromEntries(POOL.map(x=>[x,0]));
+ const pairCount={};
+ const seen=new Set();
+ const pairKey=(a,b)=>a<b?`${a}-${b}`:`${b}-${a}`;
+ const combos=[];
+ // Candidate pool: random six-number combinations from the fixed 30-number pool.
+ // Score favors underused numbers/pairs and limits overlap with already selected tips.
+ for(let round=0;round<n;round++){
+   let best=null,bestScore=-Infinity;
+   for(let c=0;c<3500;c++){
+     const bag=[...POOL];for(let i=0;i<6;i++){const j=i+Math.floor(Math.random()*(bag.length-i));[bag[i],bag[j]]=[bag[j],bag[i]];}const a=bag.slice(0,6).sort((x,y)=>x-y);
+     const key=a.join(",");
+     if(seen.has(key))continue;
+     let score=0;
+     for(const x of a) score += 2.2/(1+numCount[x]);
+     for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+       const k=pairKey(a[i],a[j]); score += 3.8/(1+(pairCount[k]||0));
+     }
+     let maxOverlap=0;
+     for(const t of chosenTips){
+       const overlap=a.filter(x=>t.numbers.includes(x)).length;
+       if(overlap>maxOverlap)maxOverlap=overlap;
+     }
+     score -= Math.max(0,maxOverlap-2)*7.5;
+     // Small random tie-breaker to explore alternative portfolios on each run.
+     score += Math.random()*0.18;
+     if(score>bestScore){bestScore=score;best=a;}
+   }
+   if(!best)break;
+   seen.add(best.join(","));
+   for(const x of best)numCount[x]++;
+   for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const k=pairKey(best[i],best[j]);pairCount[k]=(pairCount[k]||0)+1;}
+   if(round===0) var szStart=Math.floor(Math.random()*10);
+   chosenTips.push({tip:round+1,numbers:best,sz:(szStart+round)%10});
+ }
+ currentSelection=chosenTips;
+ const uniquePairs=Object.keys(pairCount).length;
+ $("#generated").innerHTML=`<div class="result"><b>Neues Test-Portfolio erstellt: ${chosenTips.length} Tipps</b><p class="muted">Abgedeckte Paare aus dem 30er-Pool: ${uniquePairs} von 435. Die Superzahlen wurden gleichmäßig verteilt, soweit möglich.</p><span class="pill">Experimentelles Portfolio V8-Kandidat</span></div>`+
+ chosenTips.map(t=>`<div class="tip"><div><div class="small">Neuer Tipp ${String(t.tip).padStart(2,"0")}</div><div class="ballrow">${balls(t.numbers)}</div></div><span class="sz">${t.sz}</span></div>`).join("");
+ $("#export").disabled=chosenTips.length===0;
+}
+function exportCSV(){if(!currentSelection.length)return;let lines=["Tipp;Zahl_1;Zahl_2;Zahl_3;Zahl_4;Zahl_5;Zahl_6;Superzahl",...currentSelection.map((t,i)=>[i+1,...t.numbers,t.sz].join(";"))];let blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="SIX_FACTOR_49_Auswahl.csv";a.click();URL.revokeObjectURL(a.href);}
+function check(){if(chosen.length!==6){$("#checkres").innerHTML='<p class="warn">Bitte genau sechs Gewinnzahlen auswählen.</p>';return;}let sz=+$("#szin").value;let r=T.map(t=>({...t,hits:t.numbers.filter(x=>chosen.includes(x)).length,szHit:t.sz===sz})).sort((a,b)=>b.hits-a.hits||Number(b.szHit)-Number(a.szHit));let date=new Date().toLocaleDateString("de-DE");saveLast({date,numbers:[...chosen],sz,best:r[0].hits});$("#checkres").innerHTML=`<div class="result"><b>Vergleich gespeichert</b><br><span class="muted">${date} · ${chosen.join(", ")} · Superzahl ${sz}</span><br><span class="hit">Bester Treffer: ${r[0].hits} Richtige</span></div>`+r.map(t=>`<div class="tip"><div><div class="small">Tipp ${String(t.tip).padStart(2,"0")}</div><div class="ballrow">${t.numbers.map(x=>`<span class="ball" style="${chosen.includes(x)?"background:var(--green)":""}">${x}</span>`).join("")}</div></div><div><b>${t.hits} Richtige</b><div class="small">SZ ${t.szHit?"✓":"–"}</div></div></div>`).join("");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["start","tipps","generator","ziehung"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab));});
+$("#make").onclick=make;$("#export").onclick=exportCSV;$("#check").onclick=check;$("#reset").onclick=()=>{chosen=[];renderGrid();$("#checkres").innerHTML="";};
+renderTips();renderGrid();$("#pool").innerHTML=POOL.map(n=>`<span class="ball">${n}</span>`).join("");showLast();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
